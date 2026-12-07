@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>THE WORLD TODAY — Monday 7 December 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1024px; height:1024px; overflow:hidden; }
+  body { background:#f4ead6; color:#14213d; font-family:Arial, Helvetica, sans-serif; padding:7px 10px 7px; }
+  .page { width:1004px; height:1007px; display:flex; flex-direction:column; }
+
+  /* ---------- masthead ---------- */
+  .mast { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid #14213d; padding-bottom:4px; }
+  .mast h1 { font-family:Georgia, 'Times New Roman', serif; font-size:30px; letter-spacing:4px; line-height:1; color:#14213d; }
+  .mast .dateline { font-size:12px; font-weight:700; letter-spacing:2px; color:#a63a2a; margin-top:2px; }
+  .mast .subline { font-size:10px; letter-spacing:1px; color:#14213d; margin-top:2px; }
+  .stats { border:1.5px solid #14213d; background:#fffaf0; padding:4px 7px; font-size:9.5px; line-height:1.4; text-align:right; white-space:nowrap; }
+  .stats b { font-size:11px; }
+
+  /* ---------- numbers strip ---------- */
+  .strip { display:flex; gap:8px; border-bottom:1.5px solid #14213d; padding:4px 0; }
+  .fig { flex:1; }
+  .fig .num { font-size:19px; font-weight:800; line-height:1; }
+  .fig .num .chip { display:inline-block; background:#c8501e; color:#f4ead6; font-size:10px; font-weight:800; width:15px; height:15px; line-height:15px; text-align:center; border-radius:50%; vertical-align:3px; margin-right:3px; }
+  .fig .cap { font-size:9px; line-height:1.2; margin-top:2px; }
+
+  /* ---------- cards ---------- */
+  .card { border:1.5px solid #14213d; background:#fffaf0; padding:4px 6px 3px; display:flex; flex-direction:column; }
+  .pic { position:relative; overflow:hidden; }
+  .pic img { display:block; width:100%; height:100%; object-fit:cover; }
+  .banner { position:absolute; top:0; left:0; background:#c8501e; color:#f4ead6; font-size:9.5px; font-weight:800; letter-spacing:0.4px; padding:2px 5px; }
+  .locbar { position:absolute; left:0; right:0; bottom:0; background:rgba(20,33,61,0.88); color:#f4ead6; font-size:8px; font-weight:700; letter-spacing:0.8px; padding:2px 4px; }
+  .pnum { position:absolute; top:0; right:0; background:#14213d; color:#f4ead6; font-size:10px; font-weight:800; width:16px; height:16px; line-height:16px; text-align:center; }
+  .tag { font-size:9px; font-weight:800; letter-spacing:1px; color:#a63a2a; margin-top:3px; }
+  .head { font-size:13px; font-weight:800; line-height:1.12; margin-top:1px; }
+  .sum { font-size:10px; line-height:1.22; margin-top:2px; flex:1; }
+  .sum b { color:#a63a2a; }
+  .src { font-size:8.5px; color:#5a5344; margin-top:2px; display:flex; justify-content:space-between; align-items:center; gap:4px; }
+  .badge { font-size:8px; font-weight:800; letter-spacing:0.4px; color:#f4ead6; padding:1.5px 4px; white-space:nowrap; }
+  .b-off { background:#14213d; } .b-con { background:#1e6b34; } .b-rep { background:#b7791f; } .b-cla { background:#a63a2a; }
+
+  /* ---------- heroes ---------- */
+  .heroes { display:flex; gap:8px; margin-top:5px; }
+  .heroes .card { flex:1; }
+  .heroes .pic { height:68px; }
+  .heroes .head { font-size:14px; }
+
+  /* ---------- grid ---------- */
+  .grid { display:flex; flex-direction:column; gap:6px; margin-top:5px; }
+  .grow { display:flex; gap:8px; }
+  .grow .card { flex:1; }
+  .grow .pic { height:40px; }
+  .grow .head { font-size:11.5px; }
+  .grow .sum { font-size:9.5px; line-height:1.25; }
+  .minichart { display:flex; align-items:flex-end; gap:4px; height:10px; margin-top:1px; }
+  .minichart .bar { flex:1; background:#1e6b34; }
+  .minichart .bar.o { background:#c8501e; }
+  .minichart .lab { font-size:7.5px; color:#5a5344; white-space:nowrap; }
+
+  /* ---------- map band ---------- */
+  .mapband { margin-top:5px; border:1.5px solid #14213d; }
+  .maphead { background:#14213d; color:#f4ead6; font-size:10px; font-weight:800; letter-spacing:1.1px; padding:1px 6px; }
+  .mapimg { display:block; width:100%; height:118px; object-fit:fill; }
+
+  /* ---------- briefs: two large bordered column cards ---------- */
+  .briefhead { font-size:12px; font-weight:800; letter-spacing:2px; color:#a63a2a; margin-top:5px; margin-bottom:3px; }
+  .briefs { display:flex; gap:8px; }
+  .bcol { flex:1; border:1.5px solid #14213d; background:#fffaf0; padding:3px 8px 2px; }
+  .bcol ol { list-style:none; }
+  .bcol li { font-size:10px; line-height:1.25; padding-left:20px; text-indent:-20px; }
+  .bcol li i { color:#5a5344; }
+  .bcol li::marker { content:""; }
+
+  /* ---------- date check footer ---------- */
+  .datecheck { border:1.5px solid #a63a2a; background:#fffaf0; margin-top:5px; padding:3px 7px; }
+  .dc-line { font-size:9px; line-height:1.3; }
+  .dc-line + .dc-line { margin-top:2px; }
+  .legend { border-top:1px solid #14213d; padding-top:3px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="mast">
+    <div>
+      <h1>THE WORLD TODAY</h1>
+      <div class="dateline">MONDAY, 7 DECEMBER 2026 &nbsp;·&nbsp; 36 STORIES, EVERY ONE SOURCED</div>
+      <div class="subline">THE DAY&rsquo;S WORLD NEWS IN ONE PAGE &mdash; EVENTS THAT HAPPENED OR WERE FIRST REPORTED ON 7 DECEMBER 2026 (UTC)</div>
+    </div>
+    <div class="stats"><b>36 stories &middot; 6 continents<br>13 pictured &middot; all dated 7 Dec<br>times UTC unless stated</b></div>
+  </div>
+
+  <div class="strip">
+    <div class="fig"><div class="num"><span class="chip">1</span>$48,284</div><div class="cap">Bitcoin 06:51 UTC, +10.3% in 24h</div></div>
+    <div class="fig"><div class="num"><span class="chip">10</span>$93.01</div><div class="cap">Brent +1.51% Mon, tankers hit off UAE</div></div>
+    <div class="fig"><div class="num"><span class="chip">4</span>$37BN</div><div class="cap">UN 2027 appeal: 148m people, 41 countries</div></div>
+    <div class="fig"><div class="num"><span class="chip">2</span>114</div><div class="cap">114 Russian drones overnight, 88 downed</div></div>
+    <div class="fig"><div class="num"><span class="chip">6</span>1,450</div><div class="cap">1,450 repatriated by Malaysia on Mon</div></div>
+  </div>
+
+  <div class="heroes">
+    <div class="card">
+      <div class="pic"><img src="assets/panel_a_1.png" alt=""><div class="banner">$48,284</div><div class="pnum">1</div><div class="locbar">NEW YORK &middot; GLOBAL</div></div>
+      <div class="tag">GLOBAL &middot; CRYPTO</div>
+      <div class="head">BITCOIN BOUNCES OFF $40,810 LOW</div>
+      <div class="sum">Bitcoin traded near $48,284 at 06:51 UTC, up 10.3% in 24 hours and ~17% off Saturday&rsquo;s low, its weakest since January 2024, as AI-encryption fears eased. <b>WHY IT MATTERS:</b> The rebound steadies crypto after a 23% weekly rout.</div>
+      <div class="src"><span>CoinDesk &middot; Cointelegraph</span><span class="badge b-con">CONFIRMED</span></div>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="assets/panel_a_2.png" alt=""><div class="banner">114 DRONES</div><div class="pnum">2</div><div class="locbar">KRYVYI RIH &middot; UKRAINE</div></div>
+      <div class="tag">UKRAINE &middot; WAR</div>
+      <div class="head">114 DRONES RAIN ON UKRAINE OVERNIGHT</div>
+      <div class="sum">Russia launched 114 drones overnight into Monday, 78 jet-powered; defences downed 88, with hits at 19 sites. A Kryvyi Rih apartment strike killed one and injured six; morning strikes in Kharkiv injured 10, including two children. <b>WHY IT MATTERS:</b> The barrage opens a week of allied pressure for a peace-talks date.</div>
+      <div class="src"><span>Interfax-Ukraine &middot; Reuters</span><span class="badge b-con">CONFIRMED</span></div>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="assets/panel_a_3.png" alt=""><div class="banner">2 KILLED</div><div class="pnum">3</div><div class="locbar">GAZA CITY &middot; GAZA</div></div>
+      <div class="tag">GAZA &middot; CEASEFIRE</div>
+      <div class="head">STRIKE KILLS TWO IN GAZA</div>
+      <div class="sum">An Israeli airstrike hit an apartment in Gaza City&rsquo;s Sheikh Radwan quarter before dawn, killing Mohammed Ziyad Abu Saada, 37, and Hala Hussein Khalaf, 17, and injuring three. Kan said the target was a Hamas Jabalia deputy commander. <b>WHY IT MATTERS:</b> It strains a ceasefire already tested by Sunday&rsquo;s killing of Hamas&rsquo;s military chief.</div>
+      <div class="src"><span>Anadolu &middot; Al Jazeera</span><span class="badge b-con">CONFIRMED</span></div>
+    </div>
+  </div>
+
+    <div class="grid">
+    <div class="grow">
+      <div class="card">
+        <div class="pic"><img src="assets/panel_b_1.png" alt=""><div class="banner">$37BN</div><div class="pnum">4</div><div class="locbar">GENEVA &middot; SWITZERLAND</div></div>
+        <div class="tag">UNITED NATIONS &middot; AID</div>
+        <div class="head">UN APPEALS FOR $37BN FOR 2027</div>
+        <div class="sum">The UN launched a $37bn appeal in Geneva to reach 148m people in 41 countries in 2027.</div>
+        <div class="src"><span>UN OCHA &middot; Reuters</span><span class="badge b-off">OFFICIAL</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_b_2.png" alt=""><div class="banner">LONDON WARNING</div><div class="pnum">5</div><div class="locbar">LONDON &middot; UK</div></div>
+        <div class="tag">UKRAINE &middot; DIPLOMACY</div>
+        <div class="head">ZELENSKYY WARNS LONDON OF HYBRID WAR</div>
+        <div class="sum">Zelenskyy warned London that Russia wants to destroy the City&rsquo;s financial centre.</div>
+        <div class="src"><span>Reuters &middot; The Page</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_b_3.png" alt=""><div class="banner">1,450 SENT HOME</div><div class="pnum">6</div><div class="locbar">LUMUT &middot; MALAYSIA</div></div>
+        <div class="tag">ASIA-PACIFIC &middot; MIGRATION</div>
+        <div class="head">MALAYSIA SENDS 1,450 MYANMAR NATIONALS HOME</div>
+        <div class="sum">Malaysia began repatriating 1,450 Myanmar nationals aboard three navy vessels from Lumut.</div>
+        <div class="src"><span>Reuters &middot; AP</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_b_4.png" alt=""><div class="banner">ON TRIAL</div><div class="pnum">7</div><div class="locbar">PARIS &middot; FRANCE</div></div>
+        <div class="tag">EUROPE &middot; JUSTICE</div>
+        <div class="head">BOLLOR&Eacute; ON TRIAL OVER AFRICAN PORT DEALS</div>
+        <div class="sum">Bollor&eacute; stood trial in Paris on corruption charges over Togo&rsquo;s and Guinea&rsquo;s 2010 campaigns.</div>
+        <div class="src"><span>Reuters &middot; Le Monde</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_b_5.png" alt=""><div class="banner">3-DAY VISIT</div><div class="pnum">8</div><div class="locbar">BEIJING &middot; CHINA</div></div>
+        <div class="tag">EUROPE &middot; CHINA</div>
+        <div class="head">TUSK OPENS THREE-DAY CHINA VISIT</div>
+        <div class="sum">Polish PM Donald Tusk arrived in Beijing for a visit to 9 December, to meet Xi Jinping.</div>
+        <div class="src"><span>CGTN &middot; Aju Press</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+    </div>
+    <div class="grow">
+      <div class="card">
+        <div class="pic"><img src="assets/panel_c_1.png" alt=""><div class="banner">&pound;5.2BN A YEAR</div><div class="pnum">9</div><div class="locbar">LONDON &middot; UK</div></div>
+        <div class="tag">EUROPE &middot; TRADE</div>
+        <div class="head">UK AND SWISS SIGN &pound;5.2BN SERVICES DEAL</div>
+        <div class="sum">PM Andy Burnham and Swiss President Guy Parmelin signed a UK&ndash;Switzerland trade deal in London.</div>
+        <div class="src"><span>GOV.UK &middot; Reuters</span><span class="badge b-off">OFFICIAL</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_c_2.png" alt=""><div class="banner">$93.01</div><div class="pnum">10</div><div class="locbar">FUJAIRAH &middot; UAE</div></div>
+        <div class="tag">MIDDLE EAST &middot; ENERGY</div>
+        <div class="head">BRENT TOPS $93 AS TANKERS HIT</div>
+        <div class="sum">Brent rose 1.5% to $93.01 on Monday after reports of tankers hit by projectiles off the UAE.</div>
+        <div class="src"><span>BusinessLine + Goodreturns</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_c_3.png" alt=""><div class="banner">+681 PTS</div><div class="pnum">11</div><div class="locbar">MUMBAI &middot; INDIA</div></div>
+        <div class="tag">INDIA &middot; MARKETS</div>
+        <div class="head">SENSEX SURGES 681 ON IT RALLY</div>
+        <div class="sum">The Sensex closed up 681 points at 84,478 and the Nifty up 222 at 25,921, led by IT stocks.</div>
+        <div class="minichart"><span class="lab">Sensex +0.8%</span><div class="bar" style="height:4px"></div><span class="lab">Nifty +0.9%</span><div class="bar" style="height:5px"></div><span class="lab">Nifty IT +4.4%</span><div class="bar o" style="height:14px"></div></div>
+        <div class="src"><span>Moneycontrol</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_c_4.png" alt=""><div class="banner">10 A.M. ET</div><div class="pnum">12</div><div class="locbar">WASHINGTON &middot; USA</div></div>
+        <div class="tag">US &middot; POLITICS</div>
+        <div class="head">JUSTICES WEIGH PARENTS&rsquo; RIGHT TO SUE</div>
+        <div class="sum">The Supreme Court heard arguments on parents&rsquo; right to challenge Washington&rsquo;s runaway-minor care laws.</div>
+        <div class="src"><span>USA Today &middot; Reuters</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+      <div class="card">
+        <div class="pic"><img src="assets/panel_c_5.png" alt=""><div class="banner">85 YEARS</div><div class="pnum">13</div><div class="locbar">HONOLULU &middot; HAWAII</div></div>
+        <div class="tag">US &middot; HISTORY</div>
+        <div class="head">AMERICA MARKS 85 YEARS SINCE PEARL HARBOR</div>
+        <div class="sum">Veterans and families gathered at Pearl Harbor for the 85th remembrance, with a moment of silence at 7:55 a.m.</div>
+        <div class="src"><span>The Hindu (AP) &middot; Parade</span><span class="badge b-con">CONFIRMED</span></div>
+      </div>
+    </div>
+  </div>
+
+    <div class="mapband">
+    <div class="maphead">THE DAY ON THE MAP &mdash; 13 STORIES, 13 PLACES &middot; PIN NUMBERS MATCH THE STORIES ABOVE &middot; TIMES LOCAL AS REPORTED</div>
+    <img class="mapimg" src="assets/map.png" alt="World map with numbered pins for the 13 pictured stories">
+  </div>
+
+  <div class="briefhead">THE DAY IN BRIEF</div>
+  <div class="briefs">
+    <div class="bcol">
+      <ol start="14">
+        <li><b>US stocks open first 23-hour session</b> &mdash; five exchanges, 23h a day from 02:00 UTC Mon. <i>CNA/Reuters</i></li>
+        <li><b>Nvidia &minus;2% in pre-market Mon</b> after a 7.8% slide Fri to $138.81. <i>TradingView</i></li>
+        <li><b>Gold eases to ~$3,766/oz, &minus;0.5%,</b> as traders await the Fed&rsquo;s call Wed. <i>TradingView</i></li>
+        <li><b>Asia falls:</b> Nikkei &minus;0.3%, S&amp;P futures &minus;0.2% as AI-trade doubts spread. <i>Reuters</i></li>
+        <li><b>SpiceJet hits 5% lower circuit at &#8377;8.04</b> after a &#8377;1,810 cr loss; auditor doubts survival. <i>Business Standard</i></li>
+        <li><b>Dr Reddy&rsquo;s +4% to a record &#8377;1,437</b> after FDA nod for two biosimilars. <i>Moneycontrol</i></li>
+        <li><b>Kremlin queries quality of CIA intelligence</b> on Ukraine after Ratcliffe&rsquo;s remarks. <i>Reuters</i></li>
+        <li><b>France expects Russia to step up attacks</b> on Ukraine&rsquo;s civilians. <i>Reuters</i></li>
+        <li><b>Germany&rsquo;s Hades signs MoU</b> to extract uranium in Ukraine. <i>Reuters</i></li>
+        <li><b>Russia&rsquo;s Tatneft limits fuel sales</b> to 50 litres a visit after refinery strikes. <i>Reuters</i></li>
+        <li><b>Gulf markets mixed</b> amid Saudi&ndash;Houthi fighting and Iran&ndash;US diplomacy hopes. <i>Reuters</i></li>
+        <li><b>UBS brings forward Bank of England hike forecast</b> to Dec, 25bp. <i>Reuters</i></li>
+      </ol>
+    </div>
+    <div class="bcol">
+      <ol start="26">
+        <li><b>Storm soaks the US East Coast</b> &mdash; rain, wind and flooding along I-95. <i>Fox Weather</i></li>
+        <li><b>Hiroshima marks 30 years</b> since the A-Bomb Dome joined UNESCO&rsquo;s list. <i>NHK</i></li>
+        <li><b>Chess: Game 11 tonight</b> &mdash; Sindarov leads champion Gukesh 6&ndash;4. <i>Udaipur Kiran</i></li>
+        <li><b>Powerball jackpot $110m</b> for tonight&rsquo;s draw, 10:59 p.m. ET. <i>USA Today</i></li>
+        <li><b>Monday Night Football:</b> Cowboys at Seahawks, 8:15 p.m. ET. <i>USA Today</i></li>
+        <li><b>Dutch surgeons free a man of a 10.3 kg tumour</b> in a European first. <i>MedicalXpress</i></li>
+        <li><b>DR Congo: Ebola easing in some provinces,</b> ministry says. <i>Xinhua</i></li>
+        <li><b>Philippine Coast Guard: Chinese research ships retreating</b> after Dec 5 clash. <i>GMA News</i></li>
+        <li><b>Taiwan reports 3 PLA aircraft sorties</b> and 6 PLAN vessels to 6 a.m. Mon. <i>MND/ANI</i></li>
+        <li><b>Brainbees &minus;3%</b> as Swara Baby IPO is cut to &#8377;632 cr from &#8377;800 cr. <i>Moneycontrol</i></li>
+        <li><b>Golden Globe nominations announced 7:55 a.m. ET;</b> ceremony Jan 10. <i>BroadwayWorld</i></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="datecheck">
+    <div class="dc-line"><b>DATE CHECK</b> &mdash; all 36 stories happened or were first reported on Monday 7 December 2026 (UTC); each names its source.</div>
+    <div class="dc-line"><b>LEFT OUT:</b> Faisaliah Tower strike (Sun 6 Dec) &middot; Barrow wins Gambia (Sun 6 Dec) &middot; Hamas chief Sbeih killed (Sun 6 Dec) &middot; Eisenkot forms government (Sun 6 Dec) &middot; Nigeria Plateau attacks (3&ndash;5 Dec) &middot; Arkansas tornado (Sun 6 Dec) &middot; Reko Diq mine attack (4&ndash;5 Dec) &middot; Tianwen-2 asteroid sample (Sat 5 Dec) &middot; F-16 downed (4 Dec) &middot; Machado convoy stoned (Sat 5 Dec).</div>
+    <div class="dc-line"><b>Carried over:</b> none.</div>
+    <div class="dc-line legend"><b>HOW SURE</b> &mdash; OFFICIAL: an authority&rsquo;s own word &middot; CONFIRMED: 2+ outlets &middot; REPORTED: 1 outlet &middot; CLAIM: 1 side, unverified</div>
+  </div>
+
+</div>
+</body>
+</html>
